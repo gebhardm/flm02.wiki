@@ -1,0 +1,128 @@
+# The Fluksometer Manual
+
+Original author: Bart van der Meerssche
+
+## Introduction
+
+Let's kick off this manual with a short tour of a Fluksometer's externals. We will introduce each of the Fluksometer's ports, buttons and LEDs. 
+
+### Ports
+The screw terminal contains twelve inputs. A **port** on the screw terminal is defined as a **pair of adjacent inputs**. We have printed the port numbers on the side of the enclosure for easy reference, with the polarity denoted by \+ and \-. Ports 1 to 3 are analog ports that are tuned to accept Flukso split-core current clamps. Ports 4 and 5 can be used for detecting pulses. This includes support for, but is not limited to, the S0 interface (S0 is an open-collector interface standardized in DIN EN 62053-31) common to DIN-rail energy meters. Finally, port 6 offers a half-duplex RS-485 serial interface. Contrary to the other ports, the RS-485 port has its polarity indicated by the letters a and b.
+
+### Ethernet
+The ethernet port offers support for a 10baseT/100baseTx interface with auto-negotiation and auto MDI/MDI-X crossover detection.
+
+### Power Jack
+The center-positive power jack accepts a DC voltage between 9V and 15V. The switching adapter should have a minimum rating of 500mA output current.
+
+### Pushbutton
+The pushbutton has a triple function. Which function will be triggered depends on how long the button is pressed. Make sure the heartbeat LED is blinking before using the button.
+
+#### Toggle reporting mode
+If you press the button for 2 to 5 seconds, the Fluksometer will toggle its reporting mode to the Flukso server from wifi to ethernet or vice-versa. A blinking wifi LED indicates the Fluksometer is in wifi mode. An always-off wifi LED means it's in ethernet mode.
+
+#### Restore networking defaults
+If you press the button between 10 and 30 seconds, the Fluksometer will restore its default network settings.
+
+#### Restore firmware
+Keep the button pressed for between 60 and 120 seconds to restore the Fluksometer's stock firmware and reboot. You will have to reconfigure all network and sensor settings. Connect to the local web interface after the heartbeat LED starts blinking again.
+
+### LEDs
+The Fluksometer has five red LEDs on the top of its enclosure. Together these LEDs provide us with an overview of the Fluksometer's internal functioning, the status of its network interfaces and its ability to communicate with the Flukso server. From left to right, these LEDs are:
+
+#### Wifi
+If the wifi interface is enabled, the wifi LED will blink. A fast blink rate [approx. twice per second] signals that no wifi connection can be established. A slow blink rate [once every three seconds] signifies that a wifi connection has been successfully set up.
+
+#### Ethernet
+The ethernet LED will be on when an ethernet link is established. This can either be a 10baseT or 100baseTX link in full- or half-duplex mode.
+
+#### Globe
+After the Fluksometer has finished its boot sequence, the globe LED will be on when it can access the Flukso server. Every time the Fluksometer reports to the Flukso server, the LED will blink in case of a successful call. The globe LED will be turned off when the call is not completed successfully. A successful call has been made when either a 200 or 204 HTTP response code is returned by the Flukso server.
+
+#### Heartbeat
+The heartbeat LED is positioned right next to the globe led. While the globe LED informs us about the status of the Fluksometer's external communication, the heartbeat LED allows us to monitor the Fluksometer's internal functioning. This LED will be on when the sensor board is running its firmware. From the moment the Flukso daemon is started during the boot sequence, it will start polling the sensor board every second for data. Each poll triggers a blink of this LED, thus mimicking a real heartbeat. Hence, a 'heartbeat' is an indication of a Fluksometer that has booted, a running Flukso daemon, a sensor board running its firmware and proper communication between the main board and sensor board.
+
+#### Power
+The power LED is directly connected to the internal 3.3V supply. A burning LED indicates that power has been applied to the device and the internal voltage regulators are working properly.
+
+## Deploying
+This chapter will guide you through the installation steps that should lead to your Fluksometer's successful deployment. Please consult the troubleshooting chapter if you experience any installation difficulties.
+
+### Networking
+Out of the box, a Fluksometer will report to the Flukso server via the wifi interface. Please refer to [Wifi Mode]() if you wish to use your Fluksometer in this reporting mode. As detailed in [Pushbutton](), the Fluksometer's pushbutton can be used to toggle the reporting mode to ethernet. The networking setup for this case is described in [Ethernet Mode]().
+
+### Wifi Mode
+Power up your Fluksometer and wait until the heartbeat LED starts to blink. Connect your computer to the Fluksometer's ethernet port. Then surf to [http://192.168.255.1](http://192.168.255.1). Configure the wifi page with the proper name and security key so that the Fluksometer gets connected with the internet via your local wifi network. After saving these settings, the globe LED on the Fluksometer should light up. To further test your configuration, try surfing to [http://www.flukso.net](http://www.flukso.net) while the ethernet cable is still connected to the Fluksometer.
+
+Note: While saving settings doesn't take long, restarting the whole wifi and networking stack with its dependencies can take more than a minute to complete. Be patient.
+
+### Art thou WAN or LAN?
+The default settings listed on the network page will mostly work just fine. Should this not be the case, it's important to understand which section on the network page applies to which interface. In wifi mode, the **Local Network** or **LAN** section refers to the ethernet interface while the **Internet Connection** or **WAN** section is associated with the wifi interface. So if you want to assign a fixed IP address to the wifi interface, then you should set the **Protocol** for the **Internet Connection** to **manual** and fill in the additional form fields. Conversely, if you wish to change the IP settings on the ethernet interface, then the **Local Network** section should be edited.
+
+We understand this configuration aspect will be the cause of some confusion. We however cannot apply the **ethernet** and **wifi** naming to these sections directly since they are swapped when toggling the Fluksometer into ethernet mode. The **Internet Connection** will in this case refer to the ethernet interface and the **Local Network** to the wifi interface.
+
+### Ethernet Mode
+When the reporting mode is toggled to ethernet, the ethernet interface will be set as a DHCP client. The wifi interface will be disabled. Connect the Fluksometer's ethernet port to your network and find out which IP address it has been assigned by your DHCP server. Power up your Fluksometer and wait until the heartbeat LED starts to blink. The globe LED should now be on. Surf to the Fluksometer's ethernet IP address. No further network configuration steps should be required. In case you do need to change something, you should read [Art thou WAN or LAN?]() first. 
+
+### Configuring Sensors
+The sensor configuration will be synchronized with the Flukso server each time you save the sensor page. A synchronization can only be successful when the Fluksometer has internet connectivity.  You should therefore make sure the globe LED is lit before commencing this configuration step. If not, then goto section [Networking]().
+
+### Status
+The status section lists a couple of parameters to help you verify that your Fluksometer is configured and operating correctly.
+
+#### System Time
+The Fluksometer's system time is presented in UTC. If this time setting is showing a Jan 1970 date, then your network firewall might be blocking NTP's UDP port 123.
+
+#### Flukso server ping test
+When generating the sensor page, the Fluksometer will try pinging the Flukso server and report the outcome. A failed ping indicates a networking problem, so please consult section [Networking]() before continuing the sensor configuration.
+
+#### Last synchronisation time
+Saving this sensor page will trigger a synchronisation action with the sensor board and the Flukso server. This entry shows last time a synchronisation attempt was made.
+
+#### Last synchronisation status
+The last synchronisation status indicates the last synchronisation attempt's outcome.
+
+### Services
+Your Fluksometer will by default be configured to report its measurements to the Flukso server. Clear the checkbox if you want to stop all communication with the Flukso server. Since no HTTP calls will be initiated to the server anymore, the globe LED will be turned off.
+
+The Fluksometer can make its sensor measurements available through a local JSON/REST API as well. While the Flukso server allows you to analyze your historical data and derive trend information, this local API is useful for monitoring your sensors in real-time. Sixty datapoints with a second resolution will be made available via the local API. No historical data is stored on the Fluksometer itself. Set the checkbox if you wish to enable the local API feature.
+
+### Current Clamp Setup
+Select the number of phases that apply for your current clamp setup. When selecting 3 phases, the three current clamp ports will be grouped and presented as a single sensor \#1. Sensors \#2 and \#3 will be disabled automatically after saving. When selecting 1 phase, each clamp port will be sampled seperately and mapped to sensors \#1, \#2 and \#3 respectively.
+
+### Sensors
+As already indicated in the previous section, a sensor is a **logical** entity that can aggregate multiple **physical** screw terminal ports as defined in section [Ports](). Since the screw terminal contains a maximum of six ports, six sensors per Fluksometer will suffice. A sensor is defined by a unique identifier. Sensors can be enabled or disabled individually. Leave sensors in a disabled state when not in use. An enabled sensor requires a name. This name will be used in the Flukso website's charts. It's important that you assign a distinct name for each enabled sensor associated with your account. By convention, we use **main** for total household electricity consumption and **solar** for photo-voltaic production. When adding other users to your chart on the Flukso website, the main sensors will be the ones on display. A sensor can only contain ports of the same class. Ports that have different classes cannot be aggregated into a single sensor. We now introduce each of the three classes in turn:
+
+#### Analog
+Ports \#1, \#2 and \#3 are analog ports. They accept Flukso split-core current clamps of 50A, 100A, 250A and 500A. A three-phase setup requires all current clamps to be identical. Besides the current range, you can also specify the line voltage for each clamp. The default is 230V, which applies to the mains electricity voltage in most European countries. Australia and New-Zealand have a 240V power grid. Please consult this [Wikipedia article](http://en.wikipedia.org/wiki/Mains_electricity_by_country) if you are unsure about your country's mains voltage.
+
+#### Pulse
+Ports \#4 and \#5 on the screw terminal are pulse ports. They are mapped to sensors \#4 and \#5 respectively. A meterconstant defines the amount of flow represented by each pulse. For electricity, the unit is Wh per pulse
+while water and gas are specified in liter per pulse. Fractional meterconstants are allowed down to 0.001.
+
+Note: Most small energy meters define their meterconstant in imp/kWh. 1000, 2000 and 5000 imp/kWh values on the energy meter equal meterconstants of 1, 0.5 and 0.2 Wh/pulse on the Fluksometer respectively.
+
+#### Uart
+The RS-485 port \#6 is mapped to sensor \#6. The baud rate is set to a fixed 115200.
+
+### Securing the Fluksometer
+Disconnect all cables from the Fluksometer. Now find a suitable location near the fuse box to install the device. Mounting holes have been provisioned on the back of the Fluksometer. Alternatively, you can use a plastic cable tie or velcro.
+
+### Attaching Current Clamps
+For safety reasons, switch off the main electricity supply when installing the current clamps. Attach a clamp to each non-neutral line in the fuse box. Close the clamps firmly. You should hear a double click. The lip should lie flush with the clamp's body.
+
+### Connecting Sensor Clamp Cables
+Connect a cable from each current clamp to the Fluksometer's screw terminal. Use the red wire for positive polarity and the black one for negative polarity. 
+
+### Powering Up
+Switch the main electricity supply back on. Activate the Fluksometer by inserting its power plug.
+
+### Registering
+
+Vist [www.flukso.net/user/register](http://www.flukso.net/user/register) and fill in the form to create your account. Once logged in, you can associate the Fluksometer with your account. Click on the **My account:Devices** tab and submit the Fluksometer's serial number. You should now see this Fluksometer added to the device list.
+
+Point your browser to [www.flukso.net](http://www.flukso.net). A first reading should be visible on the hour chart within five minutes from powering up.
+
+### Congratulations
+
+You are now part of the Flukso community!
