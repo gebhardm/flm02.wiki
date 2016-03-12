@@ -1,6 +1,7 @@
 # The Fluksometer Manual
 
 Original author: Bart van der Meerssche
+
 Transfer to markdown and additions: Markus Gebhard 
 
 ## Introduction
