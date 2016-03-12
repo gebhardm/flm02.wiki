@@ -1,13 +1,16 @@
 # The Fluksometer Manual
 
 Original author: Bart van der Meerssche
+Transfer to markdown and additions: Markus Gebhard 
 
 ## Introduction
 
 Let's kick off this manual with a short tour of a Fluksometer's externals. We will introduce each of the Fluksometer's ports, buttons and LEDs. 
 
 ### Ports
-The screw terminal contains twelve inputs. A **port** on the screw terminal is defined as a **pair of adjacent inputs**. We have printed the port numbers on the side of the enclosure for easy reference, with the polarity denoted by \+ and \-. Ports 1 to 3 are analog ports that are tuned to accept Flukso split-core current clamps. Ports 4 and 5 can be used for detecting pulses. This includes support for, but is not limited to, the S0 interface (S0 is an open-collector interface standardized in DIN EN 62053-31) common to DIN-rail energy meters. Finally, port 6 offers a half-duplex RS-485 serial interface. Contrary to the other ports, the RS-485 port has its polarity indicated by the letters a and b.
+The screw terminal contains twelve inputs. A **port** on the screw terminal is defined as a **pair of adjacent inputs**. We have printed the port numbers on the side of the enclosure for easy reference, with the polarity denoted by \+ and \-. Ports \#1 to \#3 are analog ports that are tuned to accept Flukso split-core current clamps. Ports \#4 and \#5 can be used for detecting pulses. This includes support for, but is not limited to, the S0 interface (S0 is an open-collector interface standardized in DIN EN 62053-31) common to DIN-rail energy meters. Finally, the Fluskometer version 2a port \#6 offers a half-duplex RS-485 serial interface. Contrary to the other ports, the RS-485 port has its polarity indicated by the letters a and b.
+
+With the Fluksometer version 2b ports \#2 and \#3 can be toggled to provide two additional pulse inputs; also port \#6 functionality has changed. This now offers connection to a P1 data port, as it is provided by Benelux smart meters.
 
 ### Ethernet
 The ethernet port offers support for a 10baseT/100baseTx interface with auto-negotiation and auto MDI/MDI-X crossover detection.
@@ -49,7 +52,7 @@ The power LED is directly connected to the internal 3.3V supply. A burning LED i
 This chapter will guide you through the installation steps that should lead to your Fluksometer's successful deployment. Please consult the troubleshooting chapter if you experience any installation difficulties.
 
 ### Networking
-Out of the box, a Fluksometer will report to the Flukso server via the wifi interface. Please refer to [Wifi Mode]() if you wish to use your Fluksometer in this reporting mode. As detailed in [Pushbutton](), the Fluksometer's pushbutton can be used to toggle the reporting mode to ethernet. The networking setup for this case is described in [Ethernet Mode]().
+Out of the box, a Fluksometer will report to the Flukso server via the wifi interface. Please refer to [Wifi Mode](wiki#wifi-mode) if you wish to use your Fluksometer in this reporting mode. As detailed in [Pushbutton](wiki#pushbutton), the Fluksometer's pushbutton can be used to toggle the reporting mode to ethernet. The networking setup for this case is described in [Ethernet Mode](wiki#ethernet-mode).
 
 ### Wifi Mode
 Power up your Fluksometer and wait until the heartbeat LED starts to blink. Connect your computer to the Fluksometer's ethernet port. Then surf to [http://192.168.255.1](http://192.168.255.1). Configure the wifi page with the proper name and security key so that the Fluksometer gets connected with the internet via your local wifi network. After saving these settings, the globe LED on the Fluksometer should light up. To further test your configuration, try surfing to [http://www.flukso.net](http://www.flukso.net) while the ethernet cable is still connected to the Fluksometer.
@@ -62,10 +65,10 @@ The default settings listed on the network page will mostly work just fine. Shou
 We understand this configuration aspect will be the cause of some confusion. We however cannot apply the **ethernet** and **wifi** naming to these sections directly since they are swapped when toggling the Fluksometer into ethernet mode. The **Internet Connection** will in this case refer to the ethernet interface and the **Local Network** to the wifi interface.
 
 ### Ethernet Mode
-When the reporting mode is toggled to ethernet, the ethernet interface will be set as a DHCP client. The wifi interface will be disabled. Connect the Fluksometer's ethernet port to your network and find out which IP address it has been assigned by your DHCP server. Power up your Fluksometer and wait until the heartbeat LED starts to blink. The globe LED should now be on. Surf to the Fluksometer's ethernet IP address. No further network configuration steps should be required. In case you do need to change something, you should read [Art thou WAN or LAN?]() first. 
+When the reporting mode is toggled to ethernet, the ethernet interface will be set as a DHCP client. The wifi interface will be disabled. Connect the Fluksometer's ethernet port to your network and find out which IP address it has been assigned by your DHCP server. Power up your Fluksometer and wait until the heartbeat LED starts to blink. The globe LED should now be on. Surf to the Fluksometer's ethernet IP address. No further network configuration steps should be required. In case you do need to change something, you should read [Art thou WAN or LAN?](wiki#art-thou-wan-or-lan) first. 
 
 ### Configuring Sensors
-The sensor configuration will be synchronized with the Flukso server each time you save the sensor page. A synchronization can only be successful when the Fluksometer has internet connectivity.  You should therefore make sure the globe LED is lit before commencing this configuration step. If not, then goto section [Networking]().
+The sensor configuration will be synchronized with the Flukso server each time you save the sensor page. A synchronization can only be successful when the Fluksometer has internet connectivity.  You should therefore make sure the globe LED is lit before commencing this configuration step. If not, then goto section [Networking](wiki#networking).
 
 ### Status
 The status section lists a couple of parameters to help you verify that your Fluksometer is configured and operating correctly.
@@ -74,7 +77,7 @@ The status section lists a couple of parameters to help you verify that your Flu
 The Fluksometer's system time is presented in UTC. If this time setting is showing a Jan 1970 date, then your network firewall might be blocking NTP's UDP port 123.
 
 #### Flukso server ping test
-When generating the sensor page, the Fluksometer will try pinging the Flukso server and report the outcome. A failed ping indicates a networking problem, so please consult section [Networking]() before continuing the sensor configuration.
+When generating the sensor page, the Fluksometer will try pinging the Flukso server and report the outcome. A failed ping indicates a networking problem, so please consult section [Networking](wiki#networking) before continuing the sensor configuration.
 
 #### Last synchronisation time
 Saving this sensor page will trigger a synchronisation action with the sensor board and the Flukso server. This entry shows last time a synchronisation attempt was made.
@@ -85,13 +88,19 @@ The last synchronisation status indicates the last synchronisation attempt's out
 ### Services
 Your Fluksometer will by default be configured to report its measurements to the Flukso server. Clear the checkbox if you want to stop all communication with the Flukso server. Since no HTTP calls will be initiated to the server anymore, the globe LED will be turned off.
 
+#### REST API
 The Fluksometer can make its sensor measurements available through a local JSON/REST API as well. While the Flukso server allows you to analyze your historical data and derive trend information, this local API is useful for monitoring your sensors in real-time. Sixty datapoints with a second resolution will be made available via the local API. No historical data is stored on the Fluksometer itself. Set the checkbox if you wish to enable the local API feature.
+
+#### MQTT
+The Fluksometer provides a built-in [Mosquitto MQTT broker](http://mosquitto.org). Sensor readings are injected into the broker and can be read out by any MQTT client. Point the client to the FLM's IP address and select port 1883. Gauge (Watt) and counter (Wh) readings are published on `/sensor/<sensorid>/gauge` and `/sensor/<sensor>/counter` topics respectively. 
 
 ### Current Clamp Setup
 Select the number of phases that apply for your current clamp setup. When selecting 3 phases, the three current clamp ports will be grouped and presented as a single sensor \#1. Sensors \#2 and \#3 will be disabled automatically after saving. When selecting 1 phase, each clamp port will be sampled seperately and mapped to sensors \#1, \#2 and \#3 respectively.
 
+Note that on a FLM02B sensors \#2 and \#3 can be toggled to support two additional pulse inputs. 
+
 ### Sensors
-As already indicated in the previous section, a sensor is a **logical** entity that can aggregate multiple **physical** screw terminal ports as defined in section [Ports](). Since the screw terminal contains a maximum of six ports, six sensors per Fluksometer will suffice. A sensor is defined by a unique identifier. Sensors can be enabled or disabled individually. Leave sensors in a disabled state when not in use. An enabled sensor requires a name. This name will be used in the Flukso website's charts. It's important that you assign a distinct name for each enabled sensor associated with your account. By convention, we use **main** for total household electricity consumption and **solar** for photo-voltaic production. When adding other users to your chart on the Flukso website, the main sensors will be the ones on display. A sensor can only contain ports of the same class. Ports that have different classes cannot be aggregated into a single sensor. We now introduce each of the three classes in turn:
+As already indicated in the previous section, a sensor is a **logical** entity that can aggregate multiple **physical** screw terminal ports as defined in section [Ports](wiki#ports). Since the screw terminal contains a maximum of six ports, six sensors per Fluksometer will suffice. A sensor is defined by a unique identifier. Sensors can be enabled or disabled individually. Leave sensors in a disabled state when not in use. An enabled sensor requires a name. This name will be used in the Flukso website's charts. It's important that you assign a distinct name for each enabled sensor associated with your account. By convention, we use **main** for total household electricity consumption and **solar** for photo-voltaic production. When adding other users to your chart on the Flukso website, the main sensors will be the ones on display. A sensor can only contain ports of the same class. Ports that have different classes cannot be aggregated into a single sensor. We now introduce each of the three classes in turn:
 
 #### Analog
 Ports \#1, \#2 and \#3 are analog ports. They accept Flukso split-core current clamps of 50A, 100A, 250A and 500A. A three-phase setup requires all current clamps to be identical. Besides the current range, you can also specify the line voltage for each clamp. The default is 230V, which applies to the mains electricity voltage in most European countries. Australia and New-Zealand have a 240V power grid. Please consult this [Wikipedia article](http://en.wikipedia.org/wiki/Mains_electricity_by_country) if you are unsure about your country's mains voltage.
@@ -102,8 +111,13 @@ while water and gas are specified in liter per pulse. Fractional meterconstants 
 
 Note: Most small energy meters define their meterconstant in imp/kWh. 1000, 2000 and 5000 imp/kWh values on the energy meter equal meterconstants of 1, 0.5 and 0.2 Wh/pulse on the Fluksometer respectively.
 
+Note: For the FLM02B analog and pulse option of sensors \#2 and \#3 can be toggled; behavior then is respective the chosen input type.
+
 #### Uart
-The RS-485 port \#6 is mapped to sensor \#6. The baud rate is set to a fixed 115200.
+FLM02A only: The RS-485 port \#6 is mapped to sensor \#6. The baud rate is set to a fixed 115200.
+
+#### P1
+FLM02B only: With the FLM v2b the firmware contains a Dutch P1-port telegram parser. It converts the P1 port data to standard Flukso sensor readings. Hence, there's no difference in the dash or the API when accessing a sensor whose time-series data was generated by a current clamp, a DIN-rail kWh meter or a local smart meter port. The sensor associated with the smart meter will count backwards when power is injected into the grid.
 
 ### Securing the Fluksometer
 Disconnect all cables from the Fluksometer. Now find a suitable location near the fuse box to install the device. Mounting holes have been provisioned on the back of the Fluksometer. Alternatively, you can use a plastic cable tie or velcro.
@@ -118,7 +132,6 @@ Connect a cable from each current clamp to the Fluksometer's screw terminal. Use
 Switch the main electricity supply back on. Activate the Fluksometer by inserting its power plug.
 
 ### Registering
-
 Vist [www.flukso.net/user/register](http://www.flukso.net/user/register) and fill in the form to create your account. Once logged in, you can associate the Fluksometer with your account. Click on the **My account:Devices** tab and submit the Fluksometer's serial number. You should now see this Fluksometer added to the device list.
 
 Point your browser to [www.flukso.net](http://www.flukso.net). A first reading should be visible on the hour chart within five minutes from powering up.
@@ -127,7 +140,7 @@ Point your browser to [www.flukso.net](http://www.flukso.net). A first reading s
 
 You are now part of the Flukso community!
 
-## Accessing
+## Accessing the FLM via its REST API
 Once the Fluksometer is operational, it will start collecting data on its configured ports. These measurements are sent to the Flukso server and stored in a time series database. You can access the data in chart form via the [Flukso website](http://www.flukso.net). The same data is also made available in a machine-readable format via the RESTful API.
 
 ### Version
@@ -258,5 +271,30 @@ start    | X | R | O | O
     < Connection: close
     < Transfer-Encoding: chunked
     < Content-Type: application/json
-    < realtime([[1310047446,124],[1310047447,125],[1310047448,125],[1310047449,125],[1310047450,125],[1310047451,125],[1310047452,125], ... [1310047501,124],[1310047502,124],[1310047503,124],[1310047504,"nan"],
-[1310047505,"nan"]])
+    < realtime([[1310047446,124],[1310047447,125],[1310047448,125],[1310047449,125],[1310047450,125],[1310047451,125],[1310047452,125], ... [1310047501,124],[1310047502,124],[1310047503,124],[1310047504,"nan"],[1310047505,"nan"]])
+
+## Accessing the FLM via its local MQTT broker
+As denoted above, each Fluksometer provides a built-in MQTT broker which transmits MQTT messages into the LAN.
+To access these messages, you may use the local UI tab `mqtt` when accessing your Fluksometer from a browser `http://<local FLM IP address>/#/mqtt`.
+
+Alternatively install a MQTT client on your computer, for example [Mosquitto](http://mosquitto.org/download/).
+Having done that, you have a MQTT client, for example `mosquitto_sub` from [mosqquitto.org](http://mosquitto.org)
+Call your FLM using the command line
+
+    mosquitto_sub -h "your FLM's local IP address" -p 1883 -v -t /sensor/#
+
+for example
+
+    mosquitto_sub -h 192.168.0.50 -p 1883 -v -t /sensor/#
+
+The \# denotes a wildcard that will show all your sensors' topics (`-t`), so `gauge` and `counter` on each sensor-ID, `-v` is used to show which sensor sent what data.
+
+This can also programmatically be used to save FLM data to a local database or include it into a home automation network.
+
+Note: As the built-in MQTT broker is not restricted to FLM only messages, you may use it also to exchange MQTT messages from other MQTT publishers. For this publish MQTT messages to the respective broker's IP-address, for example using `mosquitto_pub`. Refer to the corresponding documentation for details.
+
+### FLM configuration data
+The Fluksometer uses a special MQTT topic to publish its current configuration. On topic `/device/<device id>/config/sensor` all parameters are available that indicate specific sensor settings. This may be used to show the actual sensor names instead of just their IDs as provided by the `gauge` and `counter` topics.
+
+## TMPO
+The Fluksometer stores its sensors' counter values in a specific built-in format, called **TMPO**. TMPO is a compact, platform-independent file format to store key-value-pairs of time series. Refer to the [Introducing TMPO slide deck](https://www.flukso.net/files/presentations/flukso.20140425.pdf) for further details.
