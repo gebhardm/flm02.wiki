@@ -177,11 +177,11 @@ Type | Value
 
 ### Query Parameter Compatibility
 The most straightforward way to extract time series data from the platform is by use of the `interval` query parameter. E.g. specifying `interval=month` will return one month worth of data in a `day` resolution, the default resolution for this interval. A default resolution can be overridden by including it explicitely in the query parameters. If you would like to fully customize the interval, then you should instead use the `start` and, optionally, `end` parameters. Below is a compatibility matrix detailing which parameters are Required `[R]`, Exclusive `[X]` or Optional `[O]`. 
-
-. | interval | start | end | resolution
---- | --- | --- | ---
-**interval** | R | X | X | O
-**start**    | X | R | O | O
+<table>
+<tr><td></td><td>interval</td><td>start</td><td>end</td><td>resolution</td></tr>
+<tr><td>interval</td><td>R</td><td>X</td><td>X</td><td>O</td></tr>
+<tr><td>start</td><td>X</td><td>R</td><td>O</td><td>O</td></tr>
+</table>
 
 #### Example 1
 `icarus75@cirrus:~$ curl -k -v -X GET -H "Accept: application/json" -H "X-Version: 1.0" -H "X-Token:d8a8ab8893ea73f768b66b45234b5c3a" "https://api.flukso.net/sensor/c1411c6b4f9910bbbab09f145f8533b9?interval=month&unit=watt"`
