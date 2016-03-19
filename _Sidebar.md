@@ -4,6 +4,7 @@
 * [Using Cable Ethernet](#ethernet-mode)
 * [Services](#services)
 * [Sensors](#sensors)
+* [How to Measure Solar](#measuring-solar)
 * [Access via REST](#accessing-the-flm-via-its-rest-api)
 * [Access via MQTT](#accessing-the-flm-via-its-local-mqtt-broker)
 * [TMPO](#tmpo)
