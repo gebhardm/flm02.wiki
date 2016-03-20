@@ -8,3 +8,4 @@
 * [Access via REST](#accessing-the-flm-via-its-rest-api)
 * [Access via MQTT](#accessing-the-flm-via-its-local-mqtt-broker)
 * [TMPO](#tmpo)
+* [Some Questions and Answers](#miscellaneous)
