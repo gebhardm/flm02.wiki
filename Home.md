@@ -307,3 +307,71 @@ The Fluksometer uses a special MQTT topic to publish its current configuration. 
 
 ## TMPO
 The Fluksometer stores its sensors' counter values in a specific built-in format, called **TMPO**. TMPO is a compact, platform-independent file format to store key-value-pairs of time series. Refer to the [Introducing TMPO slide deck](https://www.flukso.net/files/presentations/flukso.20140425.pdf) for further details.
+
+## Miscellaneous
+This section contains some questions and answers collected from the [Flukso forum](https://www.flukso.net/forum).
+
+### Accuracy of the current clamps
+Accuracy of the current clamp measurements is primarily determined by the power factor and variations in line voltage. So, if consuming devices have different power factors (unequal to 1), by the measuring principle of the current clamps you may get "inaccurate" readings; refer to [Wikipedia](https://en.wikipedia.org/wiki/AC_power#Apparent_power) for the physics behind this phenomenon. Total current equals the vector sum of the device currents and not the scalar sum. Hence a total clamp will give a slightly lower reading than the sum of the readings of, for example, two sub clamps measuring dedicated device lines.
+
+Note that by setting a different line voltage in the Fluksometer's configuration you may alter the detected power readings.
+
+### Adding further sensors
+In the current setup of the Fluksometer it is not possible to add additional sensors, for example on temperature, which contribute to the provided dashes. Nevertheless, you may use a trick and supply analog readings to a clamp port (be aware of the correct impedance). As an alternative you may send MQTT messages to the Fluksometer's MQTT broker and use an external visualization solution subscribing to this.
+
+Note: With the FLM02B all requirements are met to integrate wireless sensors via RFM12B 868MHz, for example by the FluksoKubes.
+
+### Applications showing Fluksometer readings
+There are some solutions that allow you to visualize Fluksometer readings also apart from the Flukso dash. Use your preferred search engine to find corresponding web content, for example on an Android app showing readings via the REST API.
+
+### Availability
+While there are official distribution channels for the Fluksometer in Europe and Australia, the use is not restricted to these continents. By supplying full CE and FCC certification you may utilize a Fluksometer also in your country. Chose a proper clamp setup to meet your local requirements, for example for U.S. two phase systems corresponding 100A current clamps.
+
+### Battery powering
+It may be convenient to use the Fluksometer with an uninterruptible power supply; as can be seen from the power requirements (9-15V DC, 500mA min.) this may easily be reached by using an appropriate 12V lead acid battery, just as an example.
+
+### Buffering data
+The Fluksometer buffers its readings to be transmitted to the Flusko server as well as it stores its readings in an on-device "database". Refer to [TMPO](#tmpo) for more information.
+If a connect to the Flukso server fails, the Fluksometer will retry its transmission so that no data gets lost. 
+
+### Compare data
+The Fluskometer is named a "community meter". Thus, you may compare your data with that of other Fluksonians. Use the option to show other Fluksonians' readings in your dash by adding them to your settings in the [Flusko dash](https://www.flukso.net/dash).
+
+### Compatibility with
+...certain meters; well, as long as you get pulses from your meter, you are about to succeed to interface it with the Fluksometer's pulse ports. If you are not sure if your meter supplies pulses, ask your utility, consult the meter's specification or check with a compass, if a magnet is built in (on water and gas meters) to utilize a reed switch.
+
+### Constants
+The Fluksometer's metering constants need to meet your pulse meter output. Set them with respect to Wh represented per pulse. This is, for example for 2000 pulses per kWh equal to 1000 Wh / 2000 pulses = 0.5 Wh/pulse; 1 kWh / 1000 pulses = 1000 Wh / 1000 pulses = 1 Wh/pulse and so forth.
+
+### Delay in visualization
+The Fluksometer provides real-time readings only in the local area network; it sends its data to the Flukso server only once every 15 min. So you may experience a delay in the dash. If a connect is not possible then even longer.
+
+### Different sensors
+While the pulse input can be supplied with any reed switch or open-collector interface, you may not use "any kind" of current clamp with the Fluksometer. By hardware the analog input is set up with a voltage divider that brings the "offcial" clamps' output voltage range and impedance into the necessary input range of the analog-to-digital converters. If you meet this setup, you may of course adapt to different sensors; do so by own risk only. (To quote inspector Sledge Hammer: "Trust me, I know what I am doing.")
+
+### Flusko and ...
+Mysql, OpenHAB, ... - there are plenty of different approaches you may use to work or integrate your Fluksometer readings with. Be curious and try it our yourself; use your preferred search engine to scan exsiting solutions.
+
+### Failure
+If your Fluksometer is not working as expected, follow Dogbert's tech advice "shut up and reboot"; if that does not cure your issue, then consult the system log and describe the error as precise as possible; someone in the forum may help. If not, Flukso headquarter will step in and will perform a remote debugging session.
+
+### Github
+The Fluksometer source code is open sourced on [Github](http://github.com). Become also a member of this huge community and take a look at the code itself or its forks by other enthusiasts. There are very interesting approaches to encounter.
+
+### Interfacing solar
+Well, as depicted in the "regular manual part", measuring solar is best done using a pulse meter due to the fact that solar inverters in off-mode have a pretty bad power factor, thus provide phantom readings through their built in capacitors.
+
+### JSON
+The Fluskometer transmits its readings in a JSON (Java Simple Object Notation) format allowing easy programmatic use in nearly every programming environment.
+
+### More inputs
+Restricted by the hardware setup, the Fluskometer is capable to interface with up to three current clamps, up to four pulse meters, a Dutch P1 smart meter and several other devices through its built-in wireless interface. Integration of these inputs into the Flukso sensor storage and website are restricted to "officially supported" devices. But as all code is open source, you may help yourself, for example by utilizing additional sensors through MQTT.
+
+### Optical Sensors
+There are some simple optical sensors that you may utilize to interface with, for example, a gas or water meter. As long as such sensor provides an open-collector output, you are fine interfacing it with the FLM's pulse ports. Be aware of the required power supply to these sensors. 
+
+### Searching Flukso.net
+The Flukso website by itself does not provide an integrated search function. Yet you are able to use any search engine for this purpose. Restrict your query to the flusko.net website by parameter "site:flukso.net" and dare to ask the right question...
+
+### Wire length
+For pulse input there should be no issue in using a (twisted pair) wire of several 10s of meters length; pulse detection is on falling edge, thus against ground potential "overriding" the FLM internal pull-up resistor. For analog/clamp input you may test yourself; the resistance of the wire should not be "significant" for this.
