@@ -362,13 +362,13 @@ The Fluksometer source code is open sourced on [Github](http://github.com). Beco
 Well, as depicted in the "regular manual part", measuring solar is best done using a pulse meter due to the fact that solar inverters in off-mode have a pretty bad power factor, thus provide phantom readings through their built in capacitors.
 
 ### JSON
-The Fluskometer transmits its readings in a JSON (Java Simple Object Notation) format allowing easy programmatic use in nearly every programming environment.
+The Fluskometer transmits its readings (via its [REST API](#rest-api) and [MQTT topics](#mqtt)) and configuration information (MQTT only) in a JSON ([JavaScript Object Notation](https://en.wikipedia.org/wiki/JSON)) format allowing easy programmatic use in nearly every programming environment (so not restricted to JavaScript).
 
 ### More inputs
-Restricted by the hardware setup, the Fluskometer is capable to interface with up to three current clamps, up to four pulse meters, a Dutch P1 smart meter and several other devices through its built-in wireless interface. Integration of these inputs into the Flukso sensor storage and website are restricted to "officially supported" devices. But as all code is open source, you may help yourself, for example by utilizing additional sensors through MQTT.
+Restricted by the hardware setup, the Fluskometer is capable to interface with up to three current clamps, up to four pulse meters, a Dutch P1 smart meter and several other devices through its built-in wireless interface. Integration of these inputs into the Flukso sensor storage and website are restricted to "officially supported" devices. But as all code is open source, you may help yourself, for example by utilizing additional sensors through [MQTT](#mqtt).
 
 ### Optical Sensors
-There are some simple optical sensors that you may utilize to interface with, for example, a gas or water meter. As long as such sensor provides an open-collector output, you are fine interfacing it with the FLM's pulse ports. Be aware of the required power supply to these sensors. 
+There are some simple optical sensors that you may utilize to interface with, for example, a gas or water meter. As long as such sensor provides an [open-collector](https://en.wikipedia.org/wiki/Open_collector) output, you are fine interfacing it with the FLM's pulse ports. Be aware of the required power supply to these sensors. 
 
 ### Searching Flukso.net
 The Flukso website by itself does not provide an integrated search function. Yet you are able to use any search engine for this purpose. Restrict your query to the flusko.net website by parameter "site:flukso.net" and dare to ask the right question...
