@@ -308,6 +308,23 @@ The Fluksometer uses a special MQTT topic to publish its current configuration. 
 ## TMPO
 The Fluksometer stores its sensors' counter values in a specific built-in format, called **TMPO**. TMPO is a compact, platform-independent file format to store key-value-pairs of time series. Refer to the [Introducing TMPO slide deck](https://www.flukso.net/files/presentations/flukso.20140425.pdf) for further details.
 
+## Debugging
+Your Fluksometer at its base is an [openWRT](https://openwrt.org/) router, so it contains a basic, Linux-like operating system. By that it offers the capability to add additional software features, but also to do some software level debugging.
+With the [local syslog tab](http://$your FLM IP$/#/syslog) (login required) you get a first glance, what is going on. Here on startup all started services are noted and during normal operation here senor data recognition and transmission is noted. This, for example, looks as following two lines:
+
+    Mar 23 18:07:05 flukso-$flmid$ daemon.info fluksod[681]: processed pulse :1458756425:942856
+    Mar 23 18:07:18 flukso-$flmid$ daemon.info fluksod[681]: POST https://api.flukso.net/sensor/$sensorid$: 200
+
+If this does not provide sufficient information, then you have the choice to log into your Fluksometer also via Secure Shell (ssh).
+
+    ssh root@<your FLM IP>
+
+Default password is `root`, but may (and should) be changed using the command `passwd`.
+
+Being a basic Linux environment, you have all the different commands at hand to check out, what is going on in your device. By `ps`, for example, you may list all running processes; by `df` you get a glance on the occupied space on your device's memory. Refer to the [openWRT documentation](http://wiki.openwrt.org/doc/start) for more options.
+
+Note: IF no pulse is registered THEN no data is transferred to the Flukso server; if you are sure that there should be pulses registered, then especially ensure correct sensor connection (for example, correct polarity of current clamps and pulse inputs on terminals, good connection of the cables: use wire-end sleeves)
+
 ## Miscellaneous
 This section contains some questions and answers collected from the [Flukso forum](https://www.flukso.net/forum).
 
