@@ -1,7 +1,7 @@
 # The Fluksometer Manual
 
-Author: Bart van der Meerssche<br>
-Transfer to markdown and additions: Markus Gebhard 
+Author: Bart Van Der Meerssche<br>
+Transfer to markdown and additions: Markus Gebhard
 
 ## Introduction
 
@@ -9,7 +9,7 @@ Let's kick off this manual with a short tour of a Fluksometer's externals. We wi
 
 There are currently two slightly different versions of the Fluksometer in the wildlife.
 
-- Version 2a, denoted as **FLM02A**, serves up to three analog current clamps, has two pulse inputs and an RS-485 serial connector. 
+- Version 2a, denoted as **FLM02A**, serves up to three analog current clamps, has two pulse inputs and an RS-485 serial connector.
 - Version 2b, denoted as **FLM02B**, contains a revised sensor board that allows toggling analog and pulse input. It provides configurable three respective one analog input, two respective four pulse inputs and a P1 data port. The FLM02B also contains an RFM12B wireless module supporting a [JeeNode-compatible](http://jeelabs.org/tag/jeenode/) protocol.
 
 Both hardware versions share the same firmware, yet provide some feature differences which are addressed in the following sections.
@@ -64,7 +64,7 @@ Note: While saving settings doesn't take long, restarting the whole wifi and net
 When the reporting mode is toggled to ethernet, the ethernet interface will be set as a DHCP client. The wifi interface will be disabled. Connect the Fluksometer's ethernet port to your network and find out which IP address it has been assigned by your DHCP server. Power up your Fluksometer and wait until the heartbeat LED starts to blink. The globe LED should now be on. Surf to the Fluksometer's ethernet IP address. No further network configuration steps should be required.
 
 #### Assigning a Fixed IP address
-In case you want to assign your Fluksometer a fixed IP address, do so by applying a fixed address in your network router respective DHCP server. Here usually a dedicated DHCP reservation entry has to be made, that maps the desired IP address to the Fluksometer's MAC address; consult your router manual on how to proceed for this purpose. 
+In case you want to assign your Fluksometer a fixed IP address, do so by applying a fixed address in your network router respective DHCP server. Here usually a dedicated DHCP reservation entry has to be made, that maps the desired IP address to the Fluksometer's MAC address; consult your router manual on how to proceed for this purpose.
 
 ### Configuring Sensors
 The sensor configuration will be synchronized with the Flukso server each time you save the sensor page. A synchronization can only be successful when the Fluksometer has internet connectivity.  You should therefore make sure the globe LED is lit before commencing this configuration step. If not, then goto section [Networking](#networking).
@@ -82,18 +82,18 @@ Attribute | Description
 Your Fluksometer will by default be configured to report its measurements to the Flukso server. Clear the checkbox on "Send readings to the Flukso platform" if you want to stop all communication with the Flukso server. Since no HTTP calls will be initiated to the server anymore, the globe LED will be turned off.
 
 #### REST API
-The Fluksometer can make its sensor measurements available through a local JSON/REST API as well. While the Flukso server allows you to analyze your historical data and derive trend information, this local API is useful for monitoring your sensors in real-time. Sixty datapoints with a second resolution will be made available via the local API. No historical data is stored on the Fluksometer itself. Set the checkbox if you wish to enable the local API feature.
+The Fluksometer can make its sensor measurements available through a local JSON/REST API as well. While the Flukso server allows you to analyze your historical data and derive trend information, this local API is useful for monitoring your sensors in real-time. Sixty data points with a second resolution will be made available via the local API. No historical data is stored on the Fluksometer itself. Set the checkbox if you wish to enable the local API feature.
 
 #### Firmware Upgrades
 By specifying "Allow remote firmware upgrades" you may decide if firmware upgrades can be remotely pushed to your Fluksometer.
 
 #### MQTT
-The Fluksometer provides a built-in [Mosquitto MQTT broker](http://mosquitto.org). Sensor readings are injected into the broker and can be read out by any MQTT client. Point the client to the FLM's IP address and select port 1883. Gauge (Watt) and counter (Wh) readings are published on `/sensor/<sensorid>/gauge` and `/sensor/<sensorid>/counter` topics respectively. 
+The Fluksometer provides a built-in [Mosquitto MQTT broker](http://mosquitto.org). Sensor readings are injected into the broker and can be read out by any MQTT client. Point the client to the FLM's IP address and select port 1883. Gauge (Watt) and counter (Wh) readings are published on `/sensor/<sensorid>/gauge` and `/sensor/<sensorid>/counter` topics respectively.
 
 ### Current Clamp Setup
-Select the number of phases that apply for your current clamp setup. When selecting 3 phases, the three current clamp ports will be grouped and presented as a single sensor \#1. Sensors \#2 and \#3 will be disabled automatically after saving. When selecting 1 phase, each clamp port will be sampled seperately and mapped to sensors \#1, \#2 and \#3 respectively.
+Select the number of phases that apply for your current clamp setup. When selecting 3 phases, the three current clamp ports will be grouped and presented as a single sensor \#1. Sensors \#2 and \#3 will be disabled automatically after saving. When selecting 1 phase, each clamp port will be sampled separately and mapped to sensors \#1, \#2 and \#3 respectively.
 
-Note that on a FLM02B sensors \#2 and \#3 can be toggled to support two additional pulse inputs. 
+Note that on a FLM02B sensors \#2 and \#3 can be toggled to support two additional pulse inputs.
 
 ### Sensors
 As already indicated in the previous section, a sensor is a **logical** entity that can aggregate multiple **physical** screw terminal ports as defined in section [Ports](#ports). Since the screw terminal contains a maximum of six ports, six sensors per Fluksometer can physically be attached.
@@ -106,9 +106,9 @@ By convention, we use **main** for total household electricity consumption and *
 Ports \#1, \#2 and \#3 are analog ports. They accept Flukso split-core current clamps of 50A, 100A, 250A and 500A. A three-phase setup requires all current clamps to be identical. Besides the current range, you can also specify the line voltage for each clamp. The default is 230V, which applies to the mains electricity voltage in most European countries. Australia and New-Zealand have a 240V power grid. Please consult this [Wikipedia article](http://en.wikipedia.org/wiki/Mains_electricity_by_country) if you are unsure about your country's mains voltage.
 
 #### Pulse
-Ports \#4 and \#5 on the screw terminal are pulse ports. They are mapped to sensors \#4 and \#5 respectively. A meterconstant defines the amount of flow represented by each pulse. For electricity, the unit is Wh per pulse while water and gas are specified in liter per pulse. Fractional meterconstants are allowed down to 0.001.
+Ports \#4 and \#5 on the screw terminal are pulse ports. They are mapped to sensors \#4 and \#5 respectively. A meter-constant defines the amount of flow represented by each pulse. For electricity, the unit is Wh per pulse while water and gas are specified in liter per pulse. Fractional meter constants are allowed down to 0.001.
 
-Note: Most small energy meters define their meterconstant in imp/kWh. 1000, 2000 and 5000 imp/kWh values on the energy meter equal meterconstants of 1, 0.5 and 0.2 Wh/pulse on the Fluksometer respectively.
+Note: Most small energy meters define their meter-constant in imp/kWh. 1000, 2000 and 5000 imp/kWh values on the energy meter equal meter-constants of 1, 0.5 and 0.2 Wh/pulse on the Fluksometer respectively.
 
 Note: For the FLM02B analog and pulse option of sensors \#2 and \#3 can be toggled; behavior then is respective the chosen input type.
 
@@ -128,7 +128,7 @@ Disconnect all cables from the Fluksometer. Now find a suitable location near th
 For safety reasons, switch off the main electricity supply when installing the current clamps. Attach a clamp to each non-neutral line in the fuse box. Close the clamps firmly. You should hear a double click. The lip should lie flush with the clamp's body.
 
 ### Connecting Sensor Clamp Cables
-Connect a cable from each current clamp to the Fluksometer's screw terminal. Use the red wire for positive polarity and the black one for negative polarity. 
+Connect a cable from each current clamp to the Fluksometer's screw terminal. Use the red wire for positive polarity and the black one for negative polarity.
 
 ### Measuring Solar
 It has shown that measuring Photo-Voltaic inverter output by current clamps results in a high "phantom load" due to large capacitors in the generation path (see explanation on [reactive power](https://en.wikipedia.org/wiki/AC_power#Reactive_power)). To avoid this "phantom load" you should consider using a pulse meter for solar supply measurement. There are rather cheap single-phase DIN-rail pulse meters that suffice this requirement.
@@ -137,7 +137,7 @@ It has shown that measuring Photo-Voltaic inverter output by current clamps resu
 Switch the main electricity supply back on. Activate the Fluksometer by inserting its power plug.
 
 ### Registering
-Vist [www.flukso.net/user/register](http://www.flukso.net/user/register) and fill in the form to create your account. Once logged in, you can associate the Fluksometer with your account. Click on the **My account:Devices** tab and submit the Fluksometer's serial number. You should now see this Fluksometer added to the device list.
+Visit [www.flukso.net/user/register](http://www.flukso.net/user/register) and fill in the form to create your account. Once logged in, you can associate the Fluksometer with your account. Click on the **My account:Devices** tab and submit the Fluksometer's serial number. You should now see this Fluksometer added to the device list.
 
 Point your browser to [www.flukso.net](http://www.flukso.net). A first reading should be visible on the hour chart within five minutes from powering up.
 
@@ -172,7 +172,7 @@ Type | Value
 <table>
 <tr><td>request</td><td colspan=3>retrieve sensor data in time series format from flukso.net</td></tr>
 <tr><td>verb</td><td colspan=3>GET</td></tr>
-<tr><td>url</td><td colspan=3>https://api.flukso.net/sensor/&lt;sensorid&gt;</td></tr> 
+<tr><td>url</td><td colspan=3>https://api.flukso.net/sensor/&lt;sensorid&gt;</td></tr>
 <tr><td rowspan=6>query params</td><td>interval</td><td>time_range()</td><td>time range for which values should be returned, from `now - interval` till `now`</td></tr>
 <tr><td>start</td><td>unix_time()</td><td>start time</td></tr>
 <tr><td>end</td><td>unix_time()</td><td>end time</td></tr>
@@ -183,7 +183,7 @@ Type | Value
 </table>
 
 ### Query Parameter Compatibility
-The most straightforward way to extract time series data from the platform is by use of the `interval` query parameter. E.g. specifying `interval=month` will return one month worth of data in a `day` resolution, the default resolution for this interval. A default resolution can be overridden by including it explicitely in the query parameters. If you would like to fully customize the interval, then you should instead use the `start` and, optionally, `end` parameters. Below is a compatibility matrix detailing which parameters are Required `[R]`, Exclusive `[X]` or Optional `[O]`. 
+The most straightforward way to extract time series data from the platform is by use of the `interval` query parameter. E.g. specifying `interval=month` will return one month worth of data in a `day` resolution, the default resolution for this interval. A default resolution can be overridden by including it explicitely in the query parameters. If you would like to fully customize the interval, then you should instead use the `start` and, optionally, `end` parameters. Below is a compatibility matrix detailing which parameters are Required `[R]`, Exclusive `[X]` or Optional `[O]`.
 <table>
 <tr><td></td><td>interval</td><td>start</td><td>end</td><td>resolution</td></tr>
 <tr><td>interval</td><td>R</td><td>X</td><td>X</td><td>O</td></tr>
@@ -192,21 +192,21 @@ The most straightforward way to extract time series data from the platform is by
 
 #### Example 1
 `icarus75@cirrus:~$ curl -k -v -X GET -H "Accept: application/json" -H "X-Version: 1.0" -H "X-Token:d8a8ab8893ea73f768b66b45234b5c3a" "https://api.flukso.net/sensor/c1411c6b4f9910bbbab09f145f8533b9?interval=month&unit=watt"`
-    
+
     > GET /sensor/c1411c6b4f9910bbbab09f145f8533b9?interval=month&unit=watt HTTP/1.1
     > User-Agent: curl/7.19.7 (i486-pc-linux-gnu) libcurl/7.19.7 OpenSSL/0.9.8k zlib/1.2.3.3 libidn/1.15
     > Host: api.flukso.net
     > Accept: application/json
     > X-Version: 1.0
     > X-Token: d8a8ab8893ea73f768b66b45234b5c3a
-    > 
+    >
     < HTTP/1.1 200 OK
     < Server: nginx/0.7.64
     < Date: Thu, 07 Jul 2011 10:34:35 GMT
     < Content-Type: application/json
     < Connection: keep-alive
     < Content-Length: 494
-    < 
+    <
     [[1307664000,234],[1307750400,169],[1307836800,72],[1307923200,71],[1308009600,103],[1308096000,263],[1308182400,176],[1308268800,165],[1308355200,261],[1308441600,400],[1308528000,139],[1308614400,235],[1308700800,151],[1308787200,141],[1308873600,113],[1308960000,301],[1309046400,210],[1309132800,166],[1309219200,286],[1309305600,237],[1309392000,241],[1309478400,148],[1309564800,125],[1309651200,187],[1309737600,248],[1309824000,263],[1309910400,143],[1309996800,191],[1310083200,"nan"]]
 
 #### Example 2
@@ -218,14 +218,14 @@ The most straightforward way to extract time series data from the platform is by
     > Accept: application/json
     > X-Version: 1.0
     > X-Token: d8a8ab8893ea73f768b66b45234b5c3a
-    > 
+    >
     < HTTP/1.1 200 OK
     < Server: nginx/0.7.64
     < Date: Thu, 07 Jul 2011 12:45:02 GMT
     < Content-Type: application/json
     < Connection: keep-alive
     < Content-Length: 122
-    < 
+    <
     [[1309564800,125],[1309651200,187],[1309737600,248],[1309824000,263],[1309910400,143],[1309996800,191],[1310083200,"nan"]]
 
 ### Retrieving sensor parameters
@@ -244,14 +244,14 @@ The most straightforward way to extract time series data from the platform is by
     > User-Agent: curl/7.19.7 (i486-pc-linux-gnu) libcurl/7.19.7 OpenSSL/0.9.8k zlib/1.2.3.3 libidn/1.15
     > Host: api.flukso.net
     > Accept: application/json
-    > 
+    >
     < HTTP/1.1 200 OK
     < Server: nginx/0.7.64
     < Date: Thu, 07 Jul 2011 13:28:18 GMT
     < Content-Type: application/json
     < Connection: keep-alive
     < Content-Length: 183
-    < 
+    <
     {"access":1310045295,"type":"electricity","function":"main","class":"pulse","voltage":null,"current":null,"phase":null,"constant":1.0,"enabled":1,"lastupdate":[1310045295,1006793948]}
 
 ### Retrieving real-time sensor data
@@ -259,7 +259,7 @@ The most straightforward way to extract time series data from the platform is by
 <tr><td>request</td><td colspan=3>retrieve real-time sensor data directly from the Fluksometer</td></tr>
 <tr><td>verb</td><td colspan=3>GET</td></tr>
 <tr><td>url</td><td colspan=3>http://192.168.255.1:8080/sensor/&lt;sensorid&gt;</td></tr>
-<tr><td rowspan=2>query params</td><td>interval</td><td>minute</td><td>fixed interval</td></tr>
+<tr><td rowspan=3>query params</td><td>interval</td><td>minute</td><td>fixed interval</td></tr>
 <tr><td>unit</td><td>watt, lperday</td><td>fixed unit</td></tr>
 <tr><td>callback</td><td>string()</td><td>jsonp function name</td></tr>
 <tr><td>response</td><td colspan=3>a JSON array containing [unix timestamp, value] array elements</td></tr>
@@ -272,12 +272,12 @@ The most straightforward way to extract time series data from the platform is by
     > User-Agent: curl/7.19.7 (i486-pc-linux-gnu) libcurl/7.19.7 OpenSSL/0.9.8k zlib/1.2.3.3 libidn/1.15
     > Host: 192.168.255.1:8080
     > Accept: */*
-    > 
+    >
     < HTTP/1.1 200 OK
     < Connection: close
     < Transfer-Encoding: chunked
     < Content-Type: application/json
-    < 
+    <
     realtime([[1310047446,124],[1310047447,125],[1310047448,125],[1310047449,125],[1310047450,125],[1310047451,125],[1310047452,125], ... [1310047501,124],[1310047502,124],[1310047503,124],[1310047504,"nan"],[1310047505,"nan"]])
 
 ## Accessing the FLM via its local MQTT broker
@@ -336,7 +336,7 @@ Note that by setting a different line voltage in the Fluksometer's configuration
 ### Adding further sensors
 In the current setup of the Fluksometer it is not possible to add additional sensors, for example on temperature, which contribute to the provided dashes. Nevertheless, you may use a trick and supply analog readings to a clamp port (be aware of the correct impedance). As an alternative you may send MQTT messages to the Fluksometer's MQTT broker and use an external visualization solution subscribing to this.
 
-Note: With the FLM02B all requirements are met to integrate wireless sensors via RFM12B 868MHz, for example by the FluksoKubes.
+Note: With the FLM02B all requirements are met to integrate wireless sensors via RFM12B 868MHz, for example provided by the FluksoKubes.
 
 ### Applications showing Fluksometer readings
 There are some solutions that allow you to visualize Fluksometer readings also apart from the Flukso dash. Use your preferred search engine to find corresponding web content, for example on an Android app showing readings via the REST API.
@@ -349,7 +349,7 @@ It may be convenient to use the Fluksometer with an uninterruptible power supply
 
 ### Buffering data
 The Fluksometer buffers its readings to be transmitted to the Flusko server as well as it stores its readings in an on-device "database". Refer to [TMPO](#tmpo) for more information.
-If a connect to the Flukso server fails, the Fluksometer will retry its transmission so that no data gets lost. 
+If a connect to the Flukso server fails, the Fluksometer will retry its transmission so that no data gets lost.
 
 ### Compare data
 The Fluskometer is named a "community meter". Thus, you may compare your data with that of other Fluksonians. Use the option to show other Fluksonians' readings in your dash by adding them to your settings in the [Flusko dash](https://www.flukso.net/dash).
@@ -373,10 +373,10 @@ Mysql, OpenHAB, ... - there are plenty of different approaches you may use to wo
 If your Fluksometer is not working as expected, follow Dogbert's tech advice "shut up and reboot"; if that does not cure your issue, then consult the system log and describe the error as precise as possible; someone in the forum may help. If not, Flukso headquarter will step in and will perform a remote debugging session.
 
 ### Github
-The Fluksometer source code is open sourced on [Github](http://github.com). Become also a member of this huge community and take a look at the code itself or its forks by other enthusiasts. There are very interesting approaches to encounter.
+The Fluksometer source code is open sourced on [Github](http://github.com/flukso). Become also a member of this huge community and take a look at the code itself or its forks by other enthusiasts. There are very interesting approaches to encounter. For convenient utilization of the source code (and this documentation) install [Git](http://www.git-scm.com).
 
 ### Interfacing solar
-Well, as depicted in the "regular manual part", measuring solar is best done using a pulse meter due to the fact that solar inverters in off-mode have a pretty bad power factor, thus provide phantom readings through their built in capacitors.
+Well, as depicted in [Measuring Solar](#measuring-solar), measuring solar power generation is best done using a pulse meter due to the fact that solar inverters in off-mode seem generally to have a pretty bad power factor, thus provide phantom readings through their built in capacitors.
 
 ### JSON
 The Fluskometer transmits its readings (via its [REST API](#rest-api) and [MQTT topics](#mqtt)) and configuration information (MQTT only) in a JSON ([JavaScript Object Notation](https://en.wikipedia.org/wiki/JSON)) format allowing easy programmatic use in nearly every programming environment (so not restricted to JavaScript).
@@ -384,11 +384,53 @@ The Fluskometer transmits its readings (via its [REST API](#rest-api) and [MQTT 
 ### More inputs
 Restricted by the hardware setup, the Fluskometer is capable to interface with up to three current clamps, up to four pulse meters, a Dutch P1 smart meter and several other devices through its built-in wireless interface. Integration of these inputs into the Flukso sensor storage and website are restricted to "officially supported" devices. But as all code is open source, you may help yourself, for example by utilizing additional sensors through [MQTT](#mqtt).
 
+### MQTT messages
+The Fluksometer continuously publishes counter and gauge readings via MQTT topics `/sensor/<sensorid>/counter` and `/sensor/<sensorid>/gauge` on its broker address `<flukso IP>:1883`.
+
+The payload format of these messages consists of an array with elements *timestamp*, *value* and *unit*, for example `[1459065184,2149218,"Wh"]` and `[1459065180,157,"W"]`.
+
+To obtain device configuration information there is a topic `/device/<device id>/config/sensor`. This provides an object with properties specifying a lot of different Fluksometer features, for example an enumeration of all sensors and information on set APIs. A sensor is represented as in following excerpt:
+
+    "1": {
+           "id": "<sensor id>",
+           "class": "analog",
+           "type": "electricity",
+           "counter": ​1699569,
+           "function": "Mains L1",
+           "port": [ 1 ],
+           "enable": ​1,
+           "rid": ​0,
+           "current": ​50,
+           "data_type": "counter",
+           "voltage": ​230
+         }
+
+Use an MQTT client, for example [mosquitto_sub](http://mosquitto.org/man/mosquitto_sub-1.html), to take a look at your own data.
+
+To post its readings to the Flusko server, the Fluksometer also publishes [TMPO](#tmpo) content on topic `/sensor/<device id>/tmpo/+/+/+/gz`. Payload here is a gzipped object with counter values, for example
+
+    /sensor/<sid>/tmpo/0/8/1422801920/gz
+    { h:
+       { cfg:
+          { id: '<sid>',
+            type: 'electricity',
+            port: [Object],
+            function: '<sensor name>',
+            rid: 0,
+            current: 50,
+                data_type: 'counter',
+            voltage: 230 },
+         tail: [ 1422802131, 637842 ],
+         vsn: 1,
+         head: [ 1422801984, 637840 ] },
+      t: [ 0, 66, 81 ],
+      v: [ 0, 1, 1 ] }
+
 ### Optical Sensors
-There are some simple optical sensors that you may utilize to interface with, for example, a gas or water meter. As long as such sensor provides an [open-collector](https://en.wikipedia.org/wiki/Open_collector) output, you are fine interfacing it with the FLM's pulse ports. Be aware of the required power supply to these sensors. 
+There are some simple optical sensors that you may utilize to interface with, for example, a gas or water meter. As long as such sensor provides an [open-collector](https://en.wikipedia.org/wiki/Open_collector) output, you are fine interfacing it with the FLM's pulse ports. Be aware of the required power supply to these sensors.
 
 ### Searching Flukso.net
-The Flukso website by itself does not provide an integrated search function. Yet you are able to use any search engine for this purpose. Restrict your query to the flusko.net website by parameter "site:flukso.net" and dare to ask the right question...
+The Flukso website by itself does not provide an integrated search function. Yet you are able to use any search engine for this purpose. Restrict your query to the flusko.net website by parameter "[site:flukso.net](https://www.google.com/?q=site:flukso.net+searchterm)" and dare to ask the right question...
 
 ### Wire length
 For pulse input there should be no issue in using a (twisted pair) wire of several 10s of meters length; pulse detection is on falling edge, thus against ground potential "overriding" the FLM internal pull-up resistor. For analog/clamp input you may test yourself; the resistance of the wire should not be "significant" for this.
