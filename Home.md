@@ -15,11 +15,13 @@ There are currently two slightly different versions of the Fluksometer in the wi
 Both hardware versions share the same firmware, yet provide some feature differences which are addressed in the following sections.
 
 ### Ports
-The screw terminal contains twelve inputs. A **port** on the screw terminal is defined as a **pair of adjacent inputs**. We have printed the port numbers on the side of the enclosure for easy reference, with the polarity denoted by \+ and \-. Ports \#1 to \#3 are analog ports that are tuned to accept Flukso split-core current clamps. Ports \#4 and \#5 can be used for detecting pulses. This includes support for, but is not limited to, the S0 interface (S0 is an open-collector interface standardized in DIN EN 62053-31) common to DIN-rail energy meters. Finally, the FLM02A port \#6 offers a half-duplex RS-485 serial interface. Contrary to the other ports, the RS-485 port has its polarity indicated by the letters a and b.
+The screw terminal contains twelve inputs. A **port** on the screw terminal is defined as a **pair of adjacent inputs**. We have printed the port numbers on the side of the enclosure for easy reference, with the polarity denoted by \+ and \-. Ports \#1 to \#3 are analog ports that are tuned to accept Flukso split-core current clamps. Ports \#4 and \#5 can be used for detecting pulses. This includes support for, but is not limited to, the S0 interface (S0 is an open-collector interface standardized in DIN EN 62053-31) common to DIN-rail energy meters (for gas and water measurement you may also use a simple reed switch toggled by a magnet built into the meter; another alternative is [optical detection](#optical-sensors)). Finally, the FLM02A port \#6 offers a half-duplex RS-485 serial interface. Contrary to the other ports, the RS-485 port has its polarity indicated by the letters a and b.
 
 With the FLM02B clamp ports \#2 and \#3 can be toggled to provide two additional pulse inputs; port \#6 offers connection to a P1 data port, as it is provided by Benelux smart meters.
 
 Note that the Flukso split-core current clamps provide a well-defined impedance ("inner resistance") which must fit to the sensor board's input setup; therefore it is not possible to attach "any kind of" current clamp.
+
+Note: There are new meters out in the wildlife that contain so called Cyble targets (little metal plate on a spinning wheel) which are inductively detected; currently the Fluksometer does not support these kind of measuring devices, if not provided as a pulse output as described (original detector or potentially also an [optical sensor](#optical-sensors)).
 
 ### Ethernet
 The ethernet port offers support for a 10baseT/100baseTx interface with auto-negotiation and auto MDI/MDI-X crossover detection.
@@ -364,22 +366,22 @@ The Fluksometer's metering constants need to meet your pulse meter output. Set t
 The Fluksometer provides real-time readings only in the local area network; it sends its data to the Flukso server only once every 15 min. So you may experience a delay in the dash. If a connect is not possible then even longer.
 
 ### Different sensors
-While the pulse input can be supplied with any reed switch or open-collector interface, you may not use "any kind" of current clamp with the Fluksometer. By hardware the analog input is set up with a voltage divider that brings the "offcial" clamps' output voltage range and impedance into the necessary input range of the analog-to-digital converters. If you meet this setup, you may of course adapt to different sensors; do so by own risk only. (To quote inspector Sledge Hammer: "Trust me, I know what I am doing.")
+While the pulse input can be supplied with any [reed switch](https://en.wikipedia.org/wiki/Reed_switch) or [open-collector](https://en.wikipedia.org/wiki/Open_collector) interface, you may not use "any kind" of current clamp with the Fluksometer. By hardware the analog input is set up with a voltage divider that brings the "offcial" clamps' output voltage range and impedance into the necessary input range of the analog-to-digital converters. If you meet this setup, you may of course adapt to different sensors; do so by own risk only. (To quote inspector Sledge Hammer: "Trust me, I know what I am doing.")
 
 ### Flusko and ...
-Mysql, OpenHAB, ... - there are plenty of different approaches you may use to work or integrate your Fluksometer readings with. Be curious and try it our yourself; use your preferred search engine to scan exsiting solutions.
+Mysql, OpenHAB, ... - there are plenty of different approaches you may use to work or integrate your Fluksometer readings with. Be curious and try it out yourself; use your [preferred search engine](#searching-fluksonet) to scan exsiting solutions.
 
 ### Failure
 If your Fluksometer is not working as expected, follow Dogbert's tech advice "shut up and reboot"; if that does not cure your issue, then consult the system log and describe the error as precise as possible; someone in the forum may help. If not, Flukso headquarter will step in and will perform a remote debugging session.
 
 ### Github
-The Fluksometer source code is open sourced on [Github](http://github.com/flukso). Become also a member of this huge community and take a look at the code itself or its forks by other enthusiasts. There are very interesting approaches to encounter. For convenient utilization of the source code (and this documentation) install [Git](http://www.git-scm.com).
+The Fluksometer source code is open sourced on [Github](http://github.com/flukso). Become also a member of this huge community and take a look at the code itself or its [forks](https://github.com/flukso/flm02/network) by other enthusiasts. There are very interesting approaches to encounter. For convenient utilization of the source code (and this documentation) install [Git](http://www.git-scm.com).
 
 ### Interfacing solar
 Well, as depicted in [Measuring Solar](#measuring-solar), measuring solar power generation is best done using a pulse meter due to the fact that solar inverters in off-mode seem generally to have a pretty bad power factor, thus provide phantom readings through their built in capacitors.
 
 ### JSON
-The Fluskometer transmits its readings (via its [REST API](#rest-api) and [MQTT topics](#mqtt)) and configuration information (MQTT only) in a JSON ([JavaScript Object Notation](https://en.wikipedia.org/wiki/JSON)) format allowing easy programmatic use in nearly every programming environment (so not restricted to JavaScript).
+The Fluskometer transmits its readings (via its [REST API](#rest-api) and [MQTT topics](#mqtt)) and configuration information (MQTT only) in a JSON ([JavaScript Object Notation](https://en.wikipedia.org/wiki/JSON)) format allowing easy programmatic use in nearly every programming environment (so not restricted to JavaScript). See the paragraph on [MQTT messages](#mqtt-messages) for more details.
 
 ### More inputs
 Restricted by the hardware setup, the Fluskometer is capable to interface with up to three current clamps, up to four pulse meters, a Dutch P1 smart meter and several other devices through its built-in wireless interface. Integration of these inputs into the Flukso sensor storage and website are restricted to "officially supported" devices. But as all code is open source, you may help yourself, for example by utilizing additional sensors through [MQTT](#mqtt).
