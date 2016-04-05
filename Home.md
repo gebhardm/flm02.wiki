@@ -428,6 +428,30 @@ To post its readings to the Flusko server, the Fluksometer also publishes [TMPO]
       t: [ 0, 66, 81 ],
       v: [ 0, 1, 1 ] }
 
+### Number of Clamps
+"Normally" (in a setup where you want to measure power consumption against a neutral line) you will use **one current clamp per phase**. So all live wires will get a clamp which provides indication of current flow towards the "returning" neutral wire. But as ususal there is an exception from this rule. There exists cabling without neutral in which a phase may act as supply, but also as return path. In Belgium and the Netherlands there partly exists not 3x400V + N but 3x230V without N. In this case circuits will be driven by, for example L1-L2, not L1-N, L indicating "live" and N "neutral".
+
+In this (special) case the current flow between the L-wires cannot be summed in a scalar way, as these currents flow in different phases, with a 120° phase angle between each pair of currents and using complex calculus - here live wires are indicated as r, s, and t:
+
+      Ir = |Irt| + |Irs|*e^(j*2*pi/3)
+      Is = |Irs|*e^(j*2*pi/3) + |Its|*e^(j*4*pi/3)
+      It = |Its|*e^(j*4*pi/3) + |Irt|
+
+      |Ir|^2 = |Irt|^2 + |Irs|^2 - 2*|Irt|*|Irs|*cos(2*pi/3)
+      |Is|^2 = |Irs|^2 + |Its|^2 - 2*|Irs|*|Its|*cos(2*pi/3)
+      |It|^2 = |Its|^2 + |Irt|^2 - 2*|Its|*|Irt|*cos(2*pi/3)
+
+What we're actually looking for is this
+
+      P = V*(|Irt| + |Irs| + |Its|) with V = 230V
+
+It is not possible to derive |Irt|, |Irs| and |Its| from the currents that are actually measured, namely |Ir|, |Is| and |It| without having |Ir-Is|, |Ir-It| and |Is-It| at disposition. This however requires that there is information about the phase difference between Ir, Is and It, which is not available in the FLM's setup.
+
+Having a mix of 3-phase and single-phase loads in a 3x230V without N requires a compromise on accuracy.
+You may hook up two clamps, one on the "black" and one on the "brown" phase. Configure the Fluksometer as 3-phase with a 230V voltage. This will cause a measurement error for any 3-phase load, for example an induction cooker. Instead of 3\*amps\*133V = 400\*amps (W) the Fluksometer will register 2\*amps\*230V = 460\*amps (W) for the induction plates, or a 15% deviation.
+
+So, if only two phases are used, with the third one acting as neutral, then two clamps on the used phases will work, with some compromise in accuracy when a 3-phase load is active. Putting a clamp on each phase and configuring the voltage as 133V will only yield correct results with a true three-phase load.
+
 ### Optical Sensors
 There are some simple optical sensors that you may utilize to interface with, for example, a gas or water meter. As long as such sensor provides an [open-collector](https://en.wikipedia.org/wiki/Open_collector) output, you are fine interfacing it with the FLM's pulse ports. Be aware of the required power supply to these sensors.
 
